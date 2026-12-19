@@ -1,0 +1,7 @@
+V01 [normal] inputs=all 16 rows of practice-data.csv expected=0 mismatches observed=0 mismatches -> PASS
+V02 [normal] inputs=rows with expected_output=1 expected=['T08'] observed=['T08'] -> PASS
+V03 [constraint (reset priority)] inputs=reset=1,enable=1,a=1,b=1 expected=0 observed=0 -> PASS
+V04 [empty/missing input] inputs=reset=0,enable=1,input_a=<empty>,input_b=1 expected=rejected: missing value for 'input_a' observed=rejected: missing value for 'input_a' -> PASS
+V05 [constraint violation] inputs=reset=0,enable=1,input_a=1,input_b=2 expected=rejected: illegal value 2 for 'input_b' (allowed: 0 or 1) observed=rejected: illegal value 2 for 'input_b' (allowed: 0 or 1) -> PASS
+
+5/5 validation cases passed
