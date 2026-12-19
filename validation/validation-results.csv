@@ -1,0 +1,6 @@
+validation_id,type,inputs,expected_result,observed_result,status,evidence
+V01,normal,all 16 rows of practice-data.csv,0 mismatches,0 mismatches,PASS,"output/truth_table.csv (match column), validation/validation-log.txt"
+V02,normal,rows with expected_output=1,['T08'],['T08'],PASS,T08 in output/truth_table.csv
+V03,constraint (reset priority),"reset=1,enable=1,a=1,b=1",0,0,PASS,case T16 in practice-data.csv
+V04,empty/missing input,"reset=0,enable=1,input_a=<empty>,input_b=1",rejected: missing value for 'input_a',rejected: missing value for 'input_a',PASS,src/spec.py ValueError
+V05,constraint violation,"reset=0,enable=1,input_a=1,input_b=2",rejected: illegal value 2 for 'input_b' (allowed: 0 or 1),rejected: illegal value 2 for 'input_b' (allowed: 0 or 1),PASS,src/spec.py ValueError
